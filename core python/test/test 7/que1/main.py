@@ -34,7 +34,7 @@ def main():
             manager.search_book(bid)
 
         elif choice == '5':
-            print("Exiting program. Goodbye!")
+            print("Exit")
             break
 
         else:
