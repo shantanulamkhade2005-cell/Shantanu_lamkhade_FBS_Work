@@ -5,39 +5,55 @@ class Book:
         self.price = price
         self.author = author
 
-    def __str__(self):
-        return f"ID: {self.bid} | Name: {self.name} | Author: {self.author} | Price: ₹{self.price:.2f}"
+    def display(self):
+        print("ID:", self.bid)
+        print("Name:", self.name)
+        print("Author:", self.author)
+        print("Price:", self.price)
 
 
-class BookManager:
-    def __init__(self):
-        self.books = {}
+books = {}
 
-    def add_book(self, book):
-        if book.bid in self.books:
-            print(f"\nError: Book with ID '{book.bid}' already exists.")
+while True:
+    print("\n1. Add Book")
+    print("2. Delete book by id")
+    print("3. Display all books")
+    print("4. Search book by id")
+    print("5. Exit")
+
+    choice = input("Enter choice (1-5): ")
+
+    if choice == '1':
+        bid = input("Enter Book ID: ")
+        name = input("Enter Book Name: ")
+        price = float(input("Enter Book Price: "))
+        author = input("Enter Author Name: ")
+        books[bid] = Book(bid, name, price, author)
+        print("Book added!")
+
+    elif choice == '2':
+        bid = input("Enter Book ID to delete: ")
+        if bid in books:
+            del books[bid]
+            print("Book deleted!")
         else:
-            self.books[book.bid] = book
-            print("\nBook added successfully!")
+            print("Book not found!")
 
-    def delete_book(self, bid):
-        if bid in self.books:
-            del self.books[bid]
-            print(f"\nBook with ID '{bid}' deleted successfully.")
+    elif choice == '3':
+        if not books:
+            print("No books found!")
         else:
-            print(f"\nBook with ID '{bid}' not found.")
+            for b in books.values():
+                b.display()
 
-    def display_all(self):
-        if not self.books:
-            print("\nNo books available in the record.")
+    elif choice == '4':
+        bid = input("Enter Book ID to search: ")
+        if bid in books:
+            books[bid].display()
         else:
-            print("\n--- All Books ---")
-            for book in self.books.values():
-                print(book)
+            print("Book not found!")
 
-    def search_book(self, bid):
-        if bid in self.books:
-            print("\nBook Found:")
-            print(self.books[bid])
-        else:
-            print(f"\nBook with ID '{bid}' not found.")
+    elif choice == '5':
+        break
+    else:
+        print("Invalid choice!")
