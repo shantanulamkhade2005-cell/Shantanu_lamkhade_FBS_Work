@@ -16,11 +16,7 @@ def main():
         if choice == '1':
             bid = input("Enter Book ID: ")
             name = input("Enter Book Name: ")
-            try:
-                price = float(input("Enter Book Price: "))
-            except ValueError:
-                print("Invalid price! Please enter a numeric value.")
-                continue
+            price = float(input("Enter Book Price: "))
             author = input("Enter Author Name: ")
 
             new_book = books.Book(bid, name, price, author)
